@@ -19,7 +19,7 @@ button:active{translate:0 3px}button:disabled{filter:grayscale(1);opacity:.7}
 .go{background:linear-gradient(#ffd84a,#ef8a00);box-shadow:0 5px 0 #935000}
 #msg{position:absolute;top:66px;left:50%;translate:-50%;width:max-content;max-width:80%;text-align:center;font-size:15px;pointer-events:none}
 #shop{position:absolute;inset:70px max(8px,calc(50% - 290px)) 10px;background:#123049f5;border:4px solid #ffd84a;border-radius:20px;padding:14px;overflow:auto;display:none;flex-direction:column;gap:8px}
-.sw{position:absolute;translate:-50% -50%;font-size:16px;white-space:nowrap}.sw:active{translate:-50% -50%;filter:brightness(1.2)}#pick{position:absolute;inset:12% 8%;background:#123049f5;border:4px solid #ffd84a;border-radius:20px;padding:14px;overflow:auto;display:none;flex-wrap:wrap;gap:12px;align-content:flex-start;z-index:2}#pick div{width:100%}#shop{z-index:2}#formed{position:absolute;top:112px;left:50%;translate:-50%;width:max-content;max-width:90%;background:#12894f;border-color:#fff;display:none;pointer-events:none;font-size:17px;text-align:center}
+.sw{position:absolute;translate:-50% -50%;font-size:16px;white-space:nowrap}.sw:active{translate:-50% -50%;filter:brightness(1.2)}#pick{position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:border-box;width:max-content;min-width:min(250px,100% - 16px);max-width:min(340px,100% - 16px);max-height:calc(100% - 16px);background:#123049f5;border:3px solid #ffd84a;border-radius:16px;padding:10px 12px 14px;overflow-y:auto;touch-action:pan-y;display:none;flex-direction:column;gap:9px;z-index:2}#pick>*{flex:none}#pick div{text-align:center;font-size:15px}#pick button{font-size:14px;padding:7px 12px;margin:0}#shop{z-index:2}#formed{position:absolute;top:112px;left:50%;translate:-50%;width:max-content;max-width:90%;background:#12894f;border-color:#fff;display:none;pointer-events:none;font-size:17px;text-align:center}
 #coin{position:absolute;top:34%;left:50%;translate:-50%;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;font-size:34px;text-shadow:0 3px 4px #000a;z-index:1}
 #coin b{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;font-size:66px;color:#8a5200;text-shadow:none;background:radial-gradient(#fff3a6,#ffc61a 62%,#e08a00);border:6px solid #ffe36a;box-shadow:0 6px 0 #935000}
 #coin.pop{animation:pop 1.8s ease-out}@keyframes pop{0%{opacity:0;scale:.3}15%{opacity:1;scale:1.15}25%{scale:1}75%{opacity:1}100%{opacity:0;translate:-50% -60px}}
@@ -68,8 +68,7 @@ button:active{translate:0 3px}button:disabled{filter:grayscale(1);opacity:.7}
  #clock{top:98px;font-size:20px;padding:7px 9px}#speed{top:188px;flex-direction:column}#speed button{width:40px}
  #msg{top:98px;left:118px;right:8px;translate:0;width:auto;max-width:none;font-size:13px;padding:6px 10px}
  #formed{top:176px;left:56px;right:8px;translate:0;width:auto;max-width:none;font-size:14px}
- #shop .tete,#liste .tete{gap:5px}#shop .tete button,#liste .tete button{font-size:13px;padding:8px 9px}#shop .o,#liste .o{gap:7px;padding:7px}#shop .o>i,#liste .o>i{font-size:20px}#shop .o button,#liste .o button{min-width:0;font-size:13px;padding:8px}
- #pick{inset:70px 8px 90px}}
+ #shop .tete,#liste .tete{gap:5px}#shop .tete button,#liste .tete button{font-size:13px;padding:8px 9px}#shop .o,#liste .o{gap:7px;padding:7px}#shop .o>i,#liste .o>i{font-size:20px}#shop .o button,#liste .o button{min-width:0;font-size:13px;padding:8px}}
 @media(max-width:600px){#actions{bottom:92px}#panne{bottom:156px}}
 @media(max-width:359px){#actions button{font-size:13px;padding:9px 8px}.r{width:54px;height:54px}}
 @media(orientation:portrait){#menu{background-position:top center;background-size:100% auto}#choix{top:calc(52.5vw + 8px);bottom:10px;left:10px;right:10px;width:auto}}
@@ -418,7 +417,7 @@ const relayBusy=()=>Q.some(q=>q.state==='go')||movers.some(m=>m.tag==='relay');
 function along(pts,d){for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],l=Math.hypot(c-a,e-b);if(d<=l||i===pts.length-1){const t=Math.min(1,d/(l||1));return[lerp(a,c,t),lerp(b,e,t),d>=l&&i===pts.length-1];}d-=l;}}
 function launch(){
  if(userSas()||autoSas())return;
- const i=R.findIndex((T,i)=>!T.deb&&!T.w.some(w=>w.d===THD)&&T.w.length&&!T.off&&!T.loco&&!(i===r&&right()>A&&loco.u<D)&&!jobs.some(q=>q.r===i));
+ const i=R.findIndex((T,i)=>!T.deb&&!aTester(T)&&!T.w.some(w=>w.d===THD)&&T.w.length&&!T.off&&!T.loco&&!(i===r&&right()>A&&loco.u<D)&&!jobs.some(q=>q.r===i));
  if(i<0)return;
  const w=R[i].w,d=w.at(-1).d;let k=0;while(k<w.length&&w.at(-1-k).d===d)k++;
  const j=best(d,k);if(j<0)return;
@@ -494,7 +493,7 @@ addEventListener('contextmenu',e=>e.preventDefault());addEventListener('gestures
 cv.onpointerup=e=>{const tap=drag&&!drag.m&&!pince;lever(e);drag=null;if(!tap)return;
  const q=cv.getBoundingClientRect(),x=(e.clientX-q.left-q.width/2)/cam.s+cam.x,y=(e.clientY-q.top-q.height/2)/cam.s+cam.y;
  const u=(x/.866+2*y)/2,v=2*y-u;
- {const b=badges.find(b=>Math.hypot(x-b.x,y-b.y)<b.r);if(b)return b.q?bulletin(b.q):proposer(b.p);}
+ {const b=badges.find(b=>b.act?Math.abs(x-b.x)<b.rx&&Math.abs(y-b.y)<b.ry:Math.hypot(x-b.x,y-b.y)<b.r);if(b)return b.act?b.act():proposer(b.p);}
  {const a=P(2352,455,55);if(Math.hypot(x-a[0],y-a[1])<Math.max(55,30/cam.s))return commander12();}
  {const k=PLACES.findIndex((p,k)=>{const a=P(p+48,720,20);return libreLoco(k)&&Math.hypot(x-a[0],y-a[1])<Math.max(48,30/cam.s);});if(k>=0)return choisirTrain(k);}
  if(u>A2&&u<C+80){const i=R.findIndex(T=>Math.abs(T.v-v)<20);if(i>=0&&setR(i))say('Aiguillage réception sur '+R[i].name+'.');}
@@ -526,7 +525,7 @@ function proposer(p){if(p.etat!=='attente')return;
   [bloquee?['Dépanner sur place',()=>surPlace(p)]:['Envoyer au Technicentre',()=>envoyer(p)]]);}
 $('panne').onclick=()=>{const l=mal.filter(p=>p.etat==='attente');if(l.length===1)proposer(l[0]);else if(l.length)liste('Quelle machine dépanner ?',l.map(p=>[p.nom,()=>proposer(p)]));};
 function suiviPannes(dt){
- {const n=sansLoco().length,b=$('departs'),m=sansBF().length,t=n?'🚆 Choisir la loco ('+n+')':m?'📋 BF à remettre ('+m+')':'';if(b.textContent!==t){b.textContent=t;b.style.display=t?'block':'none';}}
+ {const a=rappel(),b=$('departs'),t=a?a.t:'';if(b.textContent!==t){b.textContent=t;b.style.display=t?'block':'none';}}
  for(const p of mal.slice()){
   if(p.etat==='atelier'&&(p.t-=dt)<=0){if(p.qui==='moi'){p.etat='retour';say('BB 60000 réparée : elle revient à sa place.');rouler(p,p.route.slice().reverse(),()=>reparee(p));}else reparee(p);}
   else if(p.etat==='place'&&(p.t-=dt)<=0)reparee(p);}
@@ -540,10 +539,12 @@ function cles(){badges=[];const k=1/cam.s;
   g.fillStyle=p.etat==='attente'?'#ffd84a':'#5dff9a';g.strokeStyle='#c4292f';g.lineWidth=3*k;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke();
   g.save();g.translate(x,y);g.scale(k,k);g.rotate(-.78);g.strokeStyle='#1d2b3a';g.lineCap='round';g.lineWidth=5.5;g.beginPath();g.moveTo(0,-3);g.lineTo(0,10);g.stroke();
   g.lineWidth=4.5;g.beginPath();g.arc(0,-7,6,-1.1,4.25);g.stroke();g.restore();}
- for(const q of sansBF()){const a=P(K-82,q.v,44),x=a[0],y=a[1]-22*k+Math.sin(time*5)*4*k;
-  badges.push({x,y,r:32*k,q});g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='#ffffff';g.strokeStyle='#c4292f';g.lineWidth=3;
-  g.beginPath();g.arc(0,0,21,0,7);g.fill();g.stroke();g.beginPath();g.moveTo(-6,20);g.lineTo(0,31);g.lineTo(6,20);g.fill();g.stroke();
-  g.fillStyle='#c4292f';g.font='bold 17px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BF ?',0,1);g.restore();}}
+ // bulles décalées d’une voie à l’autre pour ne pas se chevaucher
+ const dec=q=>(Q.indexOf(q)%2)*-95;
+ for(const q of sansBF())bulle(K-82+dec(q),q.v,44,'BF ?','#c4292f',()=>bulletin(q));
+ for(const q of sansEF())bulle(K-82+dec(q),q.v,44,'EF ?','#b45309',()=>choisirEF(q));
+ for(const q of Q)if(q.state==='ready'&&q.aum)bulle(K-118+dec(q),q.v+21,40,'AUM','#0f7a45');
+ for(const T of aFaireFC()){const u=Math.min(...T.w.map(w=>w.u));bulle(u+W/2+(R.indexOf(T)%2)*W*1.6,T.v,46,'Frein complet','#c4292f',()=>lancerFC(T));}}
 // parc des locomotives de ligne au dépôt
 const PLACES=[4780,4920,5060,5200];
 const libreLoco=k=>!mal.some(p=>p.qui==='ligne'&&p.k===k)&&!Q.some(q=>q.state==='wait'?q.choix===k:['appel','ready','go'].includes(q.state)&&q.loco===k);
@@ -581,6 +582,39 @@ function bulletin(q){if(!q||q.state!=='ready'||q.bf)return;
  const pied=box.querySelector('.pied');
  for(const[t,f,go]of[['📋 Remettre au conducteur',()=>{fermerBF();remettre(q);},true],['Fermer',fermerBF]]){const b=document.createElement('button');b.textContent=t;if(go)b.className='go';b.onclick=f;pied.append(b);}
  box.style.display='flex';box.querySelector('.feuille').scrollTop=0;}
+// ---------- essais de frein et autorisation de mouvement (durées en secondes réelles)
+const ESSAIS=[['Frein Complet',30],['Frein Continuité',20],['Frein Partiel',15],['Frein Raccordement',10]];
+const STOCKAGE=120; // minutes de jeu en réception avant qu’un frein complet soit exigé
+const essai=([nom,d])=>({nom,d,t:d});
+// rame stockée trop longtemps : elle ne bouge pas tant que l’essai n’est pas fait
+const aTester=T=>!T.deb&&!!T.w.length&&!T.off&&T.fc!==true&&(!!T.fc||mins-T.depuis>=STOCKAGE);
+const aFaireFC=()=>R.filter(T=>aTester(T)&&!T.fc);
+const sansEF=()=>Q.filter(q=>q.state==='ready'&&q.bf&&!q.ef);
+function lancerFC(T){if(!aTester(T)||T.fc)return;T.fc=essai(ESSAIS[0]);say('L’agent sol commence l’essai de frein complet sur '+T.name+' (30 s).');}
+function lancerEF(q,e){if(q.state!=='ready'||!q.bf||q.ef)return;q.ef=essai(e);say('Essai « '+e[0]+' » en cours sur '+q.name+' ('+e[1]+' s).');}
+function choisirEF(q){if(q.state!=='ready'||!q.bf||q.ef)return;liste('Essai de frein — '+q.name+' pour '+DEST[q.w[0].d][0],ESSAIS.map(e=>[e[0]+' ('+e[1]+' s)',()=>lancerEF(q,e)]));}
+function donnerAUM(q){if(q.state!=='ready'||q.ef!=='ok'||q.aum)return;q.aum=true;q.t=2.5;carillon();say('AUM donné au conducteur : départ du train pour '+DEST[q.w[0].d][0]+'.');}
+function freins(dt){
+ for(const T of R){if(T.deb)continue;if(!T.w.length){T.depuis=null;T.fc=null;continue;}T.depuis??=mins;
+  if(T.fc&&T.fc!==true&&(T.fc.t-=dt)<=0){T.fc=true;carillon();say('Essai de frein complet terminé sur '+T.name+' : la rame peut partir.');}}
+ for(const q of Q)if(q.ef&&q.ef!=='ok'&&(q.ef.t-=dt)<=0){q.ef='ok';}
+ // essai terminé : l’agent sol donne l’AUM de lui-même
+ for(const q of Q)donnerAUM(q);}
+// les agents orange le long des rames
+function agentsFrein(put){
+ const marche=(e,u0,u1,v)=>{const a=1-e.t/e.d;put(u0+(u1-u0)*a,v,(x,y)=>{man(x,y+Math.abs(Math.sin(time*9))*2);tag(e.nom+' · '+Math.ceil(e.t)+' s',x,y,52,'#e8710c');});};
+ for(const T of R)if(!T.deb&&T.w.length&&T.fc&&T.fc!==true){const us=T.w.map(w=>w.u);marche(T.fc,Math.min(...us),Math.max(...us)+W,T.v+19);}
+ for(const q of Q){if(q.state!=='ready')continue;
+  if(q.ef&&q.ef!=='ok')marche(q.ef,K-130,K-130-q.w.length*W,q.v+19);
+  else if(q.ef==='ok')put(K-118-(Q.indexOf(q)%2)*95,q.v+21,man);}}
+// bulle cliquable
+function rappel(){const l=[[sansLoco(),'🚆 Choisir la loco',()=>choisirLoco()],[sansBF(),'📋 BF à remettre',x=>bulletin(x)],[sansEF(),'🔧 Essai de frein à choisir',x=>choisirEF(x)],[aFaireFC(),'🟠 Frein complet en réception',x=>lancerFC(x)]].find(e=>e[0].length);
+ return l&&{t:l[1]+' ('+l[0].length+')',f:()=>l[2](l[0][0])};}
+function bulle(u,v,z,texte,couleur,act){const k=1/cam.s,a=P(u,v,z),x=a[0],y=a[1]-20*k+Math.sin(time*5+u)*3*k;
+ g.save();g.translate(x,y);g.scale(k,k);g.font='bold 15px sans-serif';const w=g.measureText(texte).width/2+12;
+ g.fillStyle='#ffffff';g.strokeStyle=couleur;g.lineWidth=3;g.beginPath();g.moveTo(-w+10,-15);g.arcTo(w,-15,w,15,11);g.arcTo(w,15,-w,15,11);g.lineTo(7,15);g.lineTo(0,27);g.lineTo(-7,15);g.arcTo(-w,15,-w,-15,11);g.arcTo(-w,-15,w,-15,11);g.closePath();g.fill();g.stroke();
+ g.fillStyle=couleur;g.textAlign='center';g.textBaseline='middle';g.fillText(texte,0,1);g.restore();
+ if(act)badges.push({x,y,rx:(w+4)*k,ry:22*k,act});}
 function affecter(k,q){
  if(q.state==='wait'&&q.choix===undefined&&q.w[0].d===HENDAYE&&libreLoco(k)){
   const autre=['Prendre un autre engin',()=>autreEngin(q),true];
@@ -600,7 +634,7 @@ function choisirTrain(k){const nom=DEPART()[k][0],l=sansLoco();
  if(!l.length)return say('Aucune rame n’attend de locomotive au faisceau relais.');
  liste(nom+' : quel train emmener ?',l.map(q=>[rame(q),()=>affecter(k,q)]));}
 function choisirLoco(){liste('Quelle locomotive prendre ?',[0,1,2,3].filter(libreLoco).map(k=>[DEPART()[k][0],()=>choisirTrain(k)]));}
-$('departs').onclick=()=>sansLoco().length?choisirLoco():bulletin(sansBF()[0]);
+$('departs').onclick=()=>rappel()?.f();
 // Poste 12 : avec l’aiguilleur, il trace seul la réception sud (côté voie de garage) vers un train à prendre
 let dejaTrace='';
 function poste12(){if(!aig.l)return;if(rake.length||right()>A||partie()){dejaTrace='';return;}
@@ -620,6 +654,7 @@ function corvees(){ // pannes, locomotives de départ, récompenses
   if(q.w[0].d===HENDAYE){if(pm27===null)pm27=Math.random()<.5;ordre=kitMidi.l||pm27?[2,0]:[2];}
   const k=ordre.find(libreLoco);if(k!==undefined){engager(k,q);break;}}
  if(!lecture)for(const q of sansBF())remettre(q);
+ aFaireFC().forEach(lancerFC);sansEF().forEach(q=>lancerEF(q,ESSAIS[0]));
  for(const o of objectifs)if(o.fait&&!o.pris){o.pris=true;encaisser(o.prime);}
  CARRIERE.forEach((c,i)=>{if(carrierePrete(i)){const prime=c.prime*(carriere.pris[i]+1);carriere.pris[i]++;encaisser(prime);}});}
 // renvoie -1 (tirer), 0 (attendre) ou 1 (refouler)
@@ -652,7 +687,7 @@ function conduire(dt){
  const pret=j=>{const T=S[j];return !T.ite&&!T.busy&&uniform(T.w)&&!jobs.some(q=>q.s===j);}; // la voie visée reste la même pendant qu’on y entre
  const formee=!relais?-1:pret(s)&&!dep?s:S.findIndex((T,j)=>pret(j));
  let i=R.findIndex(T=>T.deb&&T.w.length&&T.w[0].vide);
- if(formee<0&&i<0||!relais)i=R.findIndex((T,j)=>!T.deb&&T.w.length&&!T.off&&!T.loco&&!jobs.some(q=>q.r===j)&&(T.w[0].d!==THD||R.some(x=>x.deb&&!x.w.length)));
+ if(formee<0&&i<0||!relais)i=R.findIndex((T,j)=>!T.deb&&!aTester(T)&&T.w.length&&!T.off&&!T.loco&&!jobs.some(q=>q.r===j)&&(T.w[0].d!==THD||R.some(x=>x.deb&&!x.w.length)));
  if(formee>=0){
   if(dansDebords)return -1;
   if(sud&&(R[r].deb||prise(R[r]))){const f=voieLibre();if(f>=0)r=f;}
@@ -668,6 +703,7 @@ function conduire(dt){
  if(loco.u<A2&&!garaged()&&!arriving()){if(!sud)return -1;$('park').onclick();}
  return 0;}
 function update(dt){
+ freins(dt);
  if(aTab.l&&!lecture)for(const q of sansBF())remettre(q);
  poste12();
  suiviPannes(dt);
@@ -704,7 +740,8 @@ function update(dt){
  if(dep&&movers.some(m=>m.tag)&&before+len<=F+1)hold(F-len,'Une locomotive circule sur la voie du dépôt : patientez.');
  if((RT.w.length||RT.loco)&&before>=D&&loco.u<D){loco.u=D;park=0;say(RT.name+' est occupée : touchez une voie de réception libre pour repasser.');}
  if(RT.deb&&right()>A){if(RT.w.length)hold(rs(RT.w.length-1)-len,'Rame en déchargement sur '+RT.name+'.');else hold(C-40-len,'Butoir : fin de la voie des Débords.');}
- if(!RT.off&&!RT.unload&&(!RT.deb||dir>0)&&RT.w.length&&loco.u<rs(RT.w.length-1)&&right()>=rs(RT.w.length-1)){
+ if(aTester(RT)&&loco.u<rs(RT.w.length-1))hold(rs(RT.w.length-1)-len,'Essai de frein complet à faire sur '+RT.name+' : touchez la bulle « Frein complet ».');
+ if(!RT.off&&!RT.unload&&!aTester(RT)&&(!RT.deb||dir>0)&&RT.w.length&&loco.u<rs(RT.w.length-1)&&right()>=rs(RT.w.length-1)){
   loco.u=rs(RT.w.length-1)-LW-rake.length*W;hitch={u:right()-6,t:1.4};fx.push({t:(attelage(),'CLAC ! Attelé'),u:right(),v:RT.v,a:1.5});while(RT.w.length)rake.push(RT.w.pop());
   say(rake[0].d===THD&&rake[0].vide?'Attelé ! Sortez la rame, passez par une voie de réception libre puis une voie de tri vide, et refoulez au relais.':'Attelé ! Touchez une voie de tri pour l’aiguiller, puis poussez.');}
  else if(RT.off&&loco.u<A)loco.u=Math.min(loco.u,A-LW-rake.length*W);
@@ -719,8 +756,8 @@ function update(dt){
  Q.forEach((q,k)=>{
   if(q.state==='move'){q.x=Math.min(DX,q.x+dt*420);if(q.x>600)S[q.j].busy=false;
   if(q.x>=DX){q.state='wait';q.x=0;say('Rame prête sur '+q.name+' : choisissez sa locomotive.');}}
-  else if(q.state==='ready'){if(q.bf&&(q.t-=dt)<0&&!relayBusy()){q.state='go';q.speed=30;horn();}}
-  else if(q.state==='go'){q.speed+=170*dt;q.x+=q.speed*dt;if(q.x>3000){money+=gain();sent++;noter('trains');pm27=null;if(q.w[0]){noter('loco'+q.loco);noter('d'+q.w[0].d);if(q.w.length>=8)noter('long');const h=mins/60%24;if(h>=22||h<6)noter('nuit');expedie[q.w[0].d]++;partir(q.w[0].d,q.num);if($('carte').style.display==='block')carte();}fx.push({t:'€ +'+gain()+' €',u:K-200,v:q.v,a:2.5});cash(gain());Object.assign(q,{state:'',w:[],x:0,bf:false,num:0});}}
+  else if(q.state==='ready'){if(q.aum&&(q.t-=dt)<0&&!relayBusy()){q.state='go';q.speed=30;horn();}}
+  else if(q.state==='go'){q.speed+=170*dt;q.x+=q.speed*dt;if(q.x>3000){money+=gain();sent++;noter('trains');pm27=null;if(q.w[0]){noter('loco'+q.loco);noter('d'+q.w[0].d);if(q.w.length>=8)noter('long');const h=mins/60%24;if(h>=22||h<6)noter('nuit');expedie[q.w[0].d]++;partir(q.w[0].d,q.num);if($('carte').style.display==='block')carte();}fx.push({t:'€ +'+gain()+' €',u:K-200,v:q.v,a:2.5});cash(gain());Object.assign(q,{state:'',w:[],x:0,bf:false,ef:null,aum:false,num:0});}}
  });
  R.forEach(T=>{if(T.unload&&(T.unload-=dt)<=0){T.unload=0;T.w.forEach(w=>w.vide=true);const paie=gain()+50*aThiv.l;money+=paie;noter('thi');fx.push({t:'€ +'+paie+' €',u:rs(2),v:T.v,a:3});cash(paie);say('Déchargement terminé sur '+T.name+' : +'+paie+' €.');carillon();}});
  movers.forEach(m=>{m.d+=m.sp*dt;const at=along(m.pts,m.d);m.u=at[0];if(at[2]){m.done=1;m.end&&m.end();}});movers=movers.filter(m=>!m.done);
@@ -737,7 +774,7 @@ function update(dt){
  // la manœuvre passe en priorité, puis les locomotives en attente, une par une
  R.forEach(T=>{if(T.loco&&!userSas()&&!autoSas()&&!(dep&&right()>E&&!partie())){T.loco=false;move([[C-72,T.v],[C,T.v],[D,V0],[E,V0],[F,DV],[4900,DV]],420,bb26,null,'sas');}});
  Q.forEach(q=>{if(q.state==='wait'&&q.choix!==undefined&&!relayBusy()&&!(dep&&right()>E&&!partie())){
-  q.state='appel';q.loco=q.choix;delete q.choix;const[nom,dessin]=DEPART()[q.loco];say('La '+nom+' vient se mettre en tête sur '+q.name+'.');move([[4900,DV],[5950,DV],[L,V0],[K,q.v],[K-82,q.v]],700,dessin,()=>{q.state='ready';q.t=1.6;attelage();q.bf=false;say(nom+' en tête sur '+q.name+' : touchez « BF ? » pour remettre le bulletin de freinage.');},'relay');}});
+  q.state='appel';q.loco=q.choix;delete q.choix;const[nom,dessin]=DEPART()[q.loco];say('La '+nom+' vient se mettre en tête sur '+q.name+'.');move([[4900,DV],[5950,DV],[L,V0],[K,q.v],[K-82,q.v]],700,dessin,()=>{q.state='ready';q.t=1.6;attelage();q.ef=null;q.aum=false;q.bf=false;say(nom+' en tête sur '+q.name+' : touchez « BF ? » pour remettre le bulletin de freinage.');},'relay');}});
  mins+=dt*RATES[rate];suivi();journee();
  // jamais de rafale : le suivant est prévu 30 min de jeu après la dernière entrée
  if(mins>=prochain&&(retry-=dt)<0){retry=1;if(arrive())prochain=mins+OPT.arrivees;}
@@ -1278,6 +1315,7 @@ function details(add){
  put(C-10,400,(u,v)=>signal(u,v,autoSas()||userSas()));put(F-40,252,(u,v)=>signal(u,v,autoSas()||userSas()));
  R.forEach(T=>{if(T.loco){put(C-60,T.v-19,(u,v)=>signal(u,v,true));put(C-70,T.v+1,(u,v)=>tag('ATTEND LE SAS 3',u,v,66,'#c4292f'));}});
  [[1100,190],[1600,412],[3000,-72],[3500,652],[5000,160],[5500,450]].forEach(([u,v],i)=>put(u,v,(a,b)=>walker(a,b,i*2)));
+ agentsFrein(put);
  CHANTIERS.forEach(([u,v,c],i)=>put(u,v,(a,b)=>chantier(a,b,c,i)));
  if(aVapeur.l)put(820,110,vapeur);
  put(UMIN-8,V0-26,(u,v)=>{line('#6c737a',[u,v,0],[u,v,34],3);box(u-3,v,30,6,9,16,'#d22f20');side(u-3,v+9.2,36,6,4,'#ffffff');tag('LIMITE DE MANŒUVRE',u,v,62,'#d22f20');});
@@ -1407,7 +1445,7 @@ function draw(dt){
  R.forEach(T=>{if(T.deb&&T.w.length&&T.w[0].vide)tag('✔ PRÊTE',rs(1),T.v,74+Math.sin(time*5)*4,'#12a66a');});
  S.forEach((T,j)=>{tag(T.name,F-10,T.v,6,!dep&&j===s?'#ef8a00':'#10283b');if(ready(j))tag('TRAIN FORMÉ ★',END+50,T.v,30+Math.sin(time*6)*4,'#ef8a00');});
  for(const[t,u,v]of[['RÉCEPTION',1350,180],['TRI 1er SECTEUR',3250,-90],['TRI 2nd SECTEUR',3450,660],['DÉPÔT TRACTION',5100,790],['FAISCEAU RELAIS',5250,150]])tag(t,u,v,40,'#10283b');
- Q.forEach(q=>{tag(q.name,I+20,q.v,6,'#10283b');if(q.state==='ready')tag(q.bf?'DÉPART ★':'En attente du BF',K+60,q.v,40,q.bf?'#12a66a':'#c4292f');});
+ Q.forEach(q=>{tag(q.name,I+20,q.v,6,'#10283b');if(q.state==='ready')tag(!q.bf?'En attente du BF':q.ef!=='ok'?'Essai de frein':!q.aum?'Attente AUM':'DÉPART ★',K+60,q.v,40,q.aum?'#12a66a':'#c4292f');});
  clock();cles();
  fx.forEach(f=>{f.a-=dt;tag(f.t,f.u,f.v,70+(2-f.a)*30,'#ef8a00');});fx=fx.filter(f=>f.a>0);
 }
@@ -1462,7 +1500,7 @@ function menu(page='accueil',info=''){
   reglage('Musique','musique',[[true,'oui'],[false,'non']]);reglage('Bruitages et son','son',[[true,'oui'],[false,'non']]);
   texte('L’argent de départ s’applique à la prochaine nouvelle partie.');bouton('← Retour',()=>menu(),'go');return;}
  if(page==='aide'){texte('Comment jouer','titre');
-  for(const t of['◀ Tirer, ▶ Refouler (touches Q et D au clavier).','📯 Siffler avec la BB 60000 (touche K).','Sur téléphone : pincez pour zoomer, glissez pour vous balader.','Bouton « Auto » : le jeu se débrouille seul ; touchez Tirer ou Refouler pour reprendre la main.','Attelez un train en réception, puis triez ses wagons par destination sur les voies de tri.','4 wagons ou plus de même destination : refoulez la rame au relais.','Au relais, touchez une locomotive du dépôt pour la mettre en tête.','Puis touchez « BF ? » : remettez le bulletin de freinage au conducteur, sinon le train ne part pas.','Train de Thiviers : attelez-le, repassez au sud de la réception, poussez-le sur une voie Débords puis « Couper ». Une fois vide, ramenez la rame au relais : elle repart pour Thiviers.','Chaque départ rapporte 100 € : dépensez-les à la « Boutique ».','Clé à molette : envoyez la machine au Technicentre.','Hendaye : BB 7200, ou BB 27000 équipée du panto Midi. Jamais de BB 26000 ni de diesel.','Objectif rempli : ouvrez « Objectifs » et touchez « Récupérer ».'])texte('• '+t);
+  for(const t of['◀ Tirer, ▶ Refouler (touches Q et D au clavier).','📯 Siffler avec la BB 60000 (touche K).','Sur téléphone : pincez pour zoomer, glissez pour vous balader.','Bouton « Auto » : le jeu se débrouille seul ; touchez Tirer ou Refouler pour reprendre la main.','Attelez un train en réception, puis triez ses wagons par destination sur les voies de tri.','4 wagons ou plus de même destination : refoulez la rame au relais.','Au relais, touchez une locomotive du dépôt pour la mettre en tête.','Puis touchez « BF ? » : remettez le bulletin de freinage au conducteur, sinon le train ne part pas.','Ensuite « EF ? » : choisissez l’essai de frein, à la fin, l’agent sol donne l’« AUM » et le train part.','Une rame restée 2 h (de jeu) en réception exige un frein complet avant d’être déplacée.','Train de Thiviers : attelez-le, repassez au sud de la réception, poussez-le sur une voie Débords puis « Couper ». Une fois vide, ramenez la rame au relais : elle repart pour Thiviers.','Chaque départ rapporte 100 € : dépensez-les à la « Boutique ».','Clé à molette : envoyez la machine au Technicentre.','Hendaye : BB 7200, ou BB 27000 équipée du panto Midi. Jamais de BB 26000 ni de diesel.','Objectif rempli : ouvrez « Objectifs » et touchez « Récupérer ».'])texte('• '+t);
   bouton('← Retour',()=>menu(),'go');return;}
  const manuel=lire('fts-partie'),auto=lire('fts-auto');
  if(enCours){bouton('▶ Reprendre le jeu',jouer_,'go');
